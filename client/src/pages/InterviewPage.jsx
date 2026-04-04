@@ -4,27 +4,29 @@ import Step2Interview from "../components/Step2Interview";
 import Step3Report from "../components/Step3Report";
 import { data } from "react-router-dom";
 
-function InterviewPage(){
-    const [step,setStep] = useState(1)
-    const [interviewData,setInterviewData] = useState(null)
+function InterviewPage() {
+    const [step, setStep] = useState(1)
+    const [interviewData, setInterviewData] = useState(null)
 
-       return(
+    return (
         <div className="min-h-screen bg-gray-50">
-            if{step===1 && (
-                <Step1SetUp onStart={(data)=> {setInterviewData(data);
+            {step === 1 && (
+                <Step1SetUp onStart={(data) => {
+                    setInterviewData(data);
                     setStep(2)
-                }}/>
+                }} />
             )}
-  if{step===2 && (
+           {step === 2 && (
                 <Step2Interview interviewData={interviewData}
-                onFinish={(report)=>{setInterviewData(report);
-                    setStep(2)
-                }}
+                    onFinish={(report) => {
+                        setInterviewData(report);
+                        setStep(2)
+                    }}
                 />
             )}
 
-              if{step===3 && (
-                <Step3Report report={interviewData}/>
+            {step === 3 && (
+                <Step3Report report={interviewData} />
             )}
         </div>
     )
